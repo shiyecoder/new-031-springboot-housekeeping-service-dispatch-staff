@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>操作日志 · 家政服务派单与人员信用管理系统</title><style>
+:root{
+  --primary:#0F7A6A;--primary-dark:#0B5F53;--primary-soft:#E4F2EF;
+  --accent:#E08C3A;--accent-soft:#FBF0E2;
+  --danger:#C4453C;--danger-soft:#FBEAE8;--ok:#2E8B57;--ok-soft:#E8F4EC;
+  --bg:#F6F4EF;--surface:#FFFFFF;--border:#E6E1D7;--text:#23282B;--sub:#6B7378;
+  --r:10px;--r-lg:14px;--shadow:0 1px 2px rgba(35,40,43,.04),0 8px 24px rgba(35,40,43,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.app{display:flex;min-height:100vh}
+.side{width:220px;background:#123B36;color:#CFE3DE;padding:18px 14px;flex:0 0 220px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;color:#fff;font-weight:600;letter-spacing:.5px}
+.brand .dot{width:28px;height:28px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-size:13px;color:#26362F}
+.nav{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;font-size:13.5px;color:#C3D8D3}
+.nav:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav.on{background:var(--primary);color:#fff;font-weight:600}
+.ico{width:16px;height:16px;flex:0 0 16px;display:inline-block;vertical-align:-3px}
+.nav .ico{width:16px;height:16px;opacity:.9}
+.stat .ic .ico{width:19px;height:19px;flex:0 0 19px}
+.nav-group{font-size:11px;color:#7FA098;padding:14px 12px 6px;letter-spacing:1px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{height:58px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.top h1{font-size:16px;font-weight:600}
+.top .right{display:flex;align-items:center;gap:14px;color:var(--sub);font-size:13px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:12px;font-weight:600}
+.body{padding:20px 22px 26px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border)}
+.card-h h3{font-size:14px;font-weight:600}
+.card-b{padding:16px 18px}
+.grid{display:grid;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:#fff;font-size:13px;cursor:pointer}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.ghost{border-color:var(--primary);color:var(--primary)}
+.btn.sm{height:28px;padding:0 10px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--sub);font-size:12px;padding:10px 12px;background:#FBFAF7;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #F1EEE7;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;background:#F0EEEA;color:var(--sub)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--accent-soft);color:#A8661F}
+.tag.bad{background:var(--danger-soft);color:var(--danger)}.tag.brand{background:var(--primary-soft);color:var(--primary)}
+.stat{display:flex;gap:12px;align-items:center;padding:16px 18px}
+.stat .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);font-size:16px}
+.stat .ic.a{background:var(--accent-soft);color:#A8661F}.stat .ic.d{background:var(--danger-soft);color:var(--danger)}
+.stat .v{font-size:22px;font-weight:700;letter-spacing:-.4px}
+.stat .k{font-size:12px;color:var(--sub);margin-top:2px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12.5px;color:var(--sub)}
+.input{height:34px;border:1px solid var(--border);border-radius:8px;background:#fff;display:flex;align-items:center;padding:0 11px;color:#8A8F93;font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar{height:8px;border-radius:6px;background:#EDEAE3;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary)}
+.chart{height:170px;display:flex;align-items:flex-end;gap:10px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;align-items:center}
+.chart .col b{width:100%;background:linear-gradient(180deg,#37A08D,#0F7A6A);border-radius:5px 5px 2px 2px;display:block}
+.chart .col span{font-size:11px;color:var(--sub)}
+.pager{display:flex;justify-content:flex-end;gap:6px;padding:12px 18px;color:var(--sub);font-size:12.5px}
+.pager .p{min-width:28px;height:28px;border-radius:7px;border:1px solid var(--border);display:grid;place-items:center;background:#fff}
+.pager .p.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;font-size:13px}
+.kv .k{color:var(--sub)}
+.house{display:flex;gap:12px;padding:14px;border:1px solid var(--border);border-radius:12px;background:#fff}
+.house .ph{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#BFE3DC,#8FC9BE);flex:0 0 56px}
+.house .nm{font-weight:600}
+.house .sub{font-size:12px;color:var(--sub);margin-top:3px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{font-size:11.5px;background:#F2F0EA;color:#5C6461;border-radius:6px;padding:2px 7px}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-dash" viewBox="0 0 24 24"><path d="M4 13h6V4H4v9zm10 7h6v-9h-6v9zM4 20h6v-5H4v5zm10-11h6V4h-6v5z" fill="currentColor"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-4 0-7 2-7 4.5V21h14v-2.5C19 16 16 14 12 14z" fill="currentColor"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5h-2v6l5 3 1-1.7-4-2.3V7z" fill="currentColor"/></symbol>
+<symbol id="i-order" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12h8v1.6H8V12zm0 4h6v1.6H8V16z" fill="currentColor"/></symbol>
+<symbol id="i-credit" viewBox="0 0 24 24"><path d="M12 2l3 6 7 1-5 4.8 1.2 6.9L12 17.6 5.8 20.7 7 13.8 2 9l7-1 3-6z" fill="currentColor"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 13h-2v-5h2v5zm0 4h-2v-2h2v2z" fill="currentColor"/></symbol>
+<symbol id="i-stat" viewBox="0 0 24 24"><path d="M4 20h16v2H4v-2zM6 10h3v8H6v-8zm5-6h3v14h-3V4zm5 9h3v5h-3v-5z" fill="currentColor"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2.8 2.8 0 002.8-2.8H9.2A2.8 2.8 0 0012 22zM19 16V11a7 7 0 10-14 0v5l-2 2v1h18v-1l-2-2z" fill="currentColor"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 4l-2 .6.3 2 1.7 1-2 3.4-1.9-.7-1.6 1.3.2 2h-4l.2-2-1.6-1.3-1.9.7-2-3.4 1.7-1 .3-2L4 12l-.6-2L2 9l2-3.4 1.7 1 .3-2L4 4l-2-3.4" fill="currentColor"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div class="app">
+  <aside class="side" style="">
+    <div class="brand"><span class="dot">家</span><span>家政派单 · 运营后台</span></div>
+    <a class="nav" href="admin-dash.html"><svg class="ico"><use href="#i-dash"/></svg>运营看板</a><a class="nav on" href="admin-housekeepers.html"><svg class="ico"><use href="#i-user"/></svg>阿姨档案</a><a class="nav" href="admin-slots.html"><svg class="ico"><use href="#i-clock"/></svg>档期管理</a><a class="nav" href="admin-dispatch.html"><svg class="ico"><use href="#i-check"/></svg>智能派单</a><a class="nav" href="admin-orders.html"><svg class="ico"><use href="#i-order"/></svg>服务订单</a><a class="nav" href="admin-logs.html"><svg class="ico"><use href="#i-clock"/></svg>打卡记录</a><a class="nav" href="admin-credit.html"><svg class="ico"><use href="#i-credit"/></svg>信用与申诉</a><a class="nav" href="admin-reviews.html"><svg class="ico"><use href="#i-credit"/></svg>服务评价</a><a class="nav" href="admin-complaints.html"><svg class="ico"><use href="#i-alert"/></svg>投诉工单</a><a class="nav" href="admin-settlement.html"><svg class="ico"><use href="#i-stat"/></svg>月度结算</a><a class="nav" href="admin-stats.html"><svg class="ico"><use href="#i-stat"/></svg>统计报表</a><a class="nav" href="admin-notices.html"><svg class="ico"><use href="#i-bell"/></svg>公告管理</a><div class="nav-group">系统</div><a class="nav" href="admin-users.html"><svg class="ico"><use href="#i-gear"/></svg>用户与角色</a><a class="nav" href="admin-oplogs.html"><svg class="ico"><use href="#i-bell"/></svg>操作日志</a>
+  </aside>
+  <div class="main">
+    <div class="top"><h1>操作日志</h1>
+      <div class="right"><span>2026-11-01</span><span>派单员 · 李敏</span><div class="avatar">李</div></div>
+    </div>
+    <div class="body">
+<div class="card"><div class="card-b toolbar">
+  <div class="field" style="width:220px"><div class="input">模块：全部</div></div>
+  <div class="field" style="width:220px"><div class="input">操作人</div></div>
+  <button class="btn primary">查询</button>
+</div></div>
+<div class="card"><div class="card-b" style="padding:0">
+<table><thead><tr><th>时间</th><th>操作人</th><th>模块</th><th>操作</th><th>请求地址</th><th>耗时</th></tr></thead><tbody><tr><td>2026-11-01 08:40:12</td><td>李敏</td><td>派单</td><td>指派阿姨</td><td>PUT /api/order/12/assign</td><td>18 ms</td></tr><tr><td>2026-11-01 08:12:03</td><td>陈静</td><td>订单</td><td>创建订单</td><td>POST /api/order</td><td>22 ms</td></tr><tr><td>2026-10-30 18:30:41</td><td>系统管理员</td><td>信用</td><td>投诉扣分</td><td>POST /api/credit/adjust</td><td>15 ms</td></tr><tr><td>2026-10-30 09:12:55</td><td>张三妹</td><td>信用</td><td>提交申诉</td><td>POST /api/credit/appeal</td><td>12 ms</td></tr></tbody></table>
+</div><div class="pager"><span style="margin-right:auto">共 1024 条</span><div class="p on">1</div><div class="p">2</div><div class="p">3</div><div class="p">4</div><div class="p">5</div><div class="p">›</div></div></div>
+</div>
+  </div>
+</div></body></html>

@@ -1,0 +1,68 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: housekeeping-dispatch
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/new_031?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false&rewriteBatchedStatements=true
+    username: root
+    password: 123456
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  # 演示环境不一定装 Redis：TokenStore 首次连接失败后降级为进程内黑名单
+  redis:
+    host: 127.0.0.1
+    port: 6391
+    timeout: 700ms
+    lettuce:
+      pool:
+        max-active: 4
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 24MB
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+app:
+  jwt:
+    # 演示环境固定密钥，生产应放环境变量
+    secret: housekeeping-dispatch-credit-system-jwt-secret-2026-031
+    expire-hours: 12
+  upload-dir: ./uploads
+  credit:
+    # 信用分规则（需求 3.3）：好评 +2、差评 -5、投诉 -10、爽约 -15，低于阈值暂停派单
+    praise: 2
+    bad-review: -5
+    complaint: -10
+    absent: -15
+    suspend-threshold: 60
+  checkin:
+    # 打卡距服务地址超过该米数标记异常（需求 3.4 第 3 条）
+    abnormal-distance: 500
+
+logging:
+  level:
+    com.housekeeping: info
+    root: warn
